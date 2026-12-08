@@ -1,0 +1,11 @@
+[Quantidade de registros]
+4
+[Registros]
+2
+Gato
+5
+Coelho
+6
+Cão
+7
+Cavalo

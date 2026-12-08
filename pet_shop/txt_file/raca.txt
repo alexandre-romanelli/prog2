@@ -1,0 +1,12 @@
+[Quantidade de registros]
+3
+[Registros]
+1
+2
+Siamês
+2
+6
+Vira-lata
+3
+6
+Cocker spaniel

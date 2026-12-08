@@ -49,7 +49,3 @@ class TelaRegistroRaca(ctk.CTkToplevel):
 
   def cancelar(self):
     self.destroy()
-
-if __name__ == "__main__":
-  app = TelaRegistroRaca()
-  app.mainloop()
