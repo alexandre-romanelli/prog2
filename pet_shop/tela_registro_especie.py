@@ -38,12 +38,13 @@ class Tela_Registro_Especie(ctk.CTkToplevel):
         if self.especie.get_id() == -1:
             especie_dao = EspecieDao()
             especie_dao.inserir(self.especie)
-            CTkMessagebox(title="Inserir", message="Registro inserido com sucesso!")
+            self.mbox = CTkMessagebox(title="Inserir", message="Registro inserido com sucesso!")
         else:
             especie_dao = EspecieDao()
             especie_dao.alterar(self.especie)
-            CTkMessagebox(title="Alterar", message="Registro alterado com sucesso!")
+            self.mbox = CTkMessagebox(title="Alterar", message="Registro alterado com sucesso!")
 
         # Fechar a janela após salvar
         self.master.atualizar_tabela()
+        self.wait_window(self.mbox)
         self.destroy()

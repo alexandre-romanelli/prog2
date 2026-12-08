@@ -44,27 +44,24 @@ class Tela_Tabela_Raca(ctk.CTkToplevel):
         self.tree.heading("nome", text="Nome da raça", anchor="w")
         self.tree.grid(row=1, column=0, sticky="nsew", padx=10, pady=10)
 
+        self.grab_set()
+
         # Preencher a tabela com os dados das espécies
         self.preencher_tabela()
-
-        self.grab_set()
 
     def limpar_tabela(self):
         for item in self.tree.get_children():
             self.tree.delete(item)
 
     def preencher_tabela(self):
-        selecionado = self.tree.selection()
         raca_dao = RacaDao()
         self.lista_racas = raca_dao.listar()
 
         for raca in self.lista_racas:
-            self.tree.insert("", "end", values=(raca.get_especie().get_nome(), raca.get_nome()))
+            self.tree.insert(parent="", index="end", values=(raca.get_especie().get_nome(), raca.get_nome()))
 
-        if not selecionado:
-            if self.tree.get_children():
-                self.tree.selection_add(self.tree.get_children()[0])
-                selecionado = [ self.tree.get_children()[0] ]
+        if self.tree.get_children():
+            self.tree.selection_add(self.tree.get_children()[0])
 
     def novo_registro(self):
         registro = Raca(id=-1, especie=None, nome="")
@@ -93,8 +90,13 @@ class Tela_Tabela_Raca(ctk.CTkToplevel):
         return None
 
     def atualizar_tabela(self):
+        item_selecionado = self.tree.selection()
+        ind = self.tree.index(item_selecionado)
+
         self.limpar_tabela()
         self.preencher_tabela()
+
+        
 
 if __name__ == "__main__":
     app = Tela_Tabela_Raca()

@@ -1,3 +1,4 @@
+from CTkMessagebox import CTkMessagebox
 import customtkinter as ctk
 from typing import List
 
@@ -148,7 +149,10 @@ class Tela_Registro_Pet(ctk.CTkToplevel):
       self.registro.set_nascimento(self.nascimento_var.get())
       if self.registro.get_id() == -1:
         PetDao().inserir(self.registro)
+        self.mbox = CTkMessagebox(master=self, title="Inserir", message="Registro inserido com sucesso!")
       else:
         PetDao().alterar(self.registro)
+        self.mbox = CTkMessagebox(master=self, title="Alterar", message="Registro alterado com sucesso!")
       self.master.atualizar_tabela()
+      self.wait_window(self.mbox)
       self.destroy()

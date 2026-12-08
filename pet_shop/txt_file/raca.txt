@@ -1,12 +1,18 @@
 [Quantidade de registros]
-3
+5
 [Registros]
 1
 2
-Siamês
+Siamês 2
 2
 6
-Vira-lata
+Vira-latas
 3
 6
-Cocker spaniel
+Cocker spaniel inglês
+4
+5
+Albino
+5
+6
+Basset hound

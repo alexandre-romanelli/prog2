@@ -62,7 +62,8 @@ class Tela_Registro_Raca(ctk.CTkToplevel):
       # Atualizar os atributos da raça com os valores dos campos de entrada
       especie = self.obter_especie_selecionada()
       if not especie:
-          CTkMessagebox(title="Erro", message="Selecione uma espécie!")
+          self.mbox = CTkMessagebox(title="Erro", message="Selecione uma espécie!")
+          self.wait_window(self.mbox)
           return
       self.registro.set_especie(especie)
       self.registro.set_nome(self.nome_var.get())
@@ -70,12 +71,13 @@ class Tela_Registro_Raca(ctk.CTkToplevel):
       if self.registro.get_id() == -1:
           raca_dao = RacaDao()
           raca_dao.inserir(self.registro)
-          CTkMessagebox(title="Inserir", message="Registro inserido com sucesso!")
+          self.mbox = CTkMessagebox(title="Inserir", message="Registro inserido com sucesso!")
       else:
           raca_dao = RacaDao()
           raca_dao.alterar(self.registro)
-          CTkMessagebox(title="Alterar", message="Registro alterado com sucesso!")
+          self.mbox = CTkMessagebox(title="Alterar", message="Registro alterado com sucesso!")
 
       # Fechar a janela após salvar
       self.master.atualizar_tabela()
+      self.wait_window(self.mbox)
       self.destroy()
