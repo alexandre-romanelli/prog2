@@ -5,12 +5,10 @@ from dao.especie_dao import EspecieDao
 from dao.raca_dao import RacaDao
 from dao.responsavel_dao import ResponsavelDao
 from entidade.pet import Pet
-from entidade.raca import Raca
 
 
 class PetDao:
     def buscar_por_id(self, id: int) -> Pet:
-        # Abrir arquivo texto "txt_file/pet.txt"
         arquivo = open("txt_file/pet.txt", "r")
         # Ler quantidade de registros
         arquivo.readline() 
@@ -36,7 +34,6 @@ class PetDao:
         return None
 
     def listar(self) -> List[Pet]:
-        # Abrir arquivo texto "txt_file/pet.txt"
         arquivo = open("txt_file/pet.txt", "r")
         lista_linhas = arquivo.readlines()
         arquivo.close()
@@ -62,13 +59,12 @@ class PetDao:
         return lista_pets
 
     def salvar_lista_de_pets_em_arquivo_texto(self, lista_pets: List[Pet]):
-        # Abrir arquivo texto "txt_file/pet.txt"
         arquivo = open("txt_file/pet.txt", "w")
-        # Escrever quantidade de registros
         arquivo.write("[Quantidade de registros]\n")
         arquivo.write(str(len(lista_pets)) + "\n")
         arquivo.write("[Registros]\n")
-        # Percorre a lista de pets e escreve no arquivo
+        # Percorre a lista de pets e escreve no arquivo cada campo de cada registro,
+        # na ordem: id, responsavel_id, nome, genero, especie_id, raca_id, nascimento
         for pet in lista_pets:
             arquivo.write(str(pet.get_id()) + "\n")
             arquivo.write(str(pet.get_responsavel().get_id()) + "\n")
@@ -80,6 +76,7 @@ class PetDao:
         arquivo.close()
 
     def obter_maior_id(self) -> int:
+        # return max([pet.get_id() for pet in self.listar()], default=0)
         lista_pets = self.listar()
         if len(lista_pets) == 0:
             return 0
@@ -88,9 +85,9 @@ class PetDao:
             return maior_id
 
     def inserir(self, pet: Pet) -> bool:
-        novo_id = self.obter_maior_id() + 1
-        pet.set_id(novo_id)
         lista_pets = self.listar()
+        novo_id = max([pet.get_id() for pet in lista_pets], default=0) + 1
+        pet.set_id(novo_id)
         lista_pets.append(pet)
         self.salvar_lista_de_pets_em_arquivo_texto(lista_pets)
         return True

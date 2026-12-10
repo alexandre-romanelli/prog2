@@ -1,5 +1,5 @@
 [Quantidade de registros]
-5
+6
 [Registros]
 1
 1
@@ -32,7 +32,14 @@ F
 5
 1
 Annabelle
-Fêmea
+F
 2
 1
 2021-01-01
+6
+3
+Suzie
+F
+6
+2
+1992-01-01

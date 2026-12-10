@@ -33,7 +33,7 @@ class Tela_Tabela_Pet(ctk.CTkToplevel):
         style.configure('Treeview', rowheight=25)
 
         # Criar Treeview para exibir a tabela de pets
-        self.tree = ttk.Treeview(self, columns=("Responsável", "Nome do pet", "Gênero", "Espécie", "Raça", "Nascimento"), show="headings")
+        self.tree = ttk.Treeview(self, columns=("Responsável", "Nome do pet", "Gênero", "Espécie", "Raça", "Idade"), show="headings")
         self.tree.heading("Responsável", text="Responsável", anchor="w")
         self.tree.column("Responsável", width=150, anchor="w")
         self.tree.heading("Nome do pet", text="Nome do pet", anchor="w")
@@ -44,9 +44,9 @@ class Tela_Tabela_Pet(ctk.CTkToplevel):
         self.tree.column("Espécie", width=150, anchor="w")
         self.tree.heading("Raça", text="Raça", anchor="w")
         self.tree.column("Raça", width=150, anchor="w")
-        self.tree.heading("Nascimento", text="Nascimento", anchor="w")
-        self.tree.column("Nascimento", width=120, anchor="w")
-        self.tree.grid(row=1, column=0, sticky="nsew", padx=10, pady=10)
+        self.tree.heading("Idade", text="Idade", anchor="w")
+        self.tree.column("Idade", width=120, anchor="e")
+        self.tree.grid(row=1, column=0, sticky="sew", padx=10, pady=10)
 
         # Preencher a tabela com os dados dos pets
         self.preencher_tabela()
@@ -64,7 +64,7 @@ class Tela_Tabela_Pet(ctk.CTkToplevel):
                                                 "Macho" if pet.get_genero() == "M" else "Fêmea",
                                                 pet.get_especie().get_nome(), 
                                                 pet.get_raca().get_nome(), 
-                                                pet.get_nascimento()))
+                                                pet.get_idade()))
 
         if selecionado:
           self.tree.selection_set(selecionado)
