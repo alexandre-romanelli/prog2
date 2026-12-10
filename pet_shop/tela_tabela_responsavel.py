@@ -10,8 +10,6 @@ from tela_registro_responsavel import Tela_Registro_Responsavel
 
 
 class Tela_Tabela_Responsavel(ctk.CTkToplevel):
-    lista_responsaveis: List[Responsavel]
-
     def __init__(self, master=None):
         super().__init__(master)
         self.title("Tabela de Responsáveis")

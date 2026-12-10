@@ -12,10 +12,6 @@ from entidade.responsavel import Responsavel
 
 class Tela_Registro_Pet(ctk.CTkToplevel):
 
-  lista_responsaveis: List[Responsavel]
-  lista_especies: List[Especie]
-  lista_racas: List[Raca]
-
   def __init__(self, master, registro):
     super().__init__(master)
     self.master = master

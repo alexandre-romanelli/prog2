@@ -11,8 +11,6 @@ from tela_registro_raca import Tela_Registro_Raca
 from tela_tabela_responsavel import Tela_Tabela_Responsavel
 
 class Tela_Tabela_Raca(ctk.CTkToplevel):
-    lista_racas: List[Raca]
-
     def __init__(self, master=None):
         super().__init__(master)
         self.title("Tabela de Raças")
