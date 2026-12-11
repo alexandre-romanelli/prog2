@@ -79,7 +79,7 @@ class EspecieDao:
         lista_especies = self.listar()
         for especie_da_lista in lista_especies:
             if especie_da_lista.get_id() == especie_id:
-                self.salvar_lista_de_especies_em_arquivo_texto(lista_especies)
                 lista_especies.remove(especie_da_lista)
+                self.salvar_lista_de_especies_em_arquivo_texto(lista_especies)
                 return True
         return False

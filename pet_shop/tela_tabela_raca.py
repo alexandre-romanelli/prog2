@@ -89,12 +89,11 @@ class Tela_Tabela_Raca(ctk.CTkToplevel):
 
     def atualizar_tabela(self):
         item_selecionado = self.tree.selection()
-        ind = self.tree.index(item_selecionado)
+        self.tree.index(item_selecionado)
 
         self.limpar_tabela()
         self.preencher_tabela()
 
-        
 
 if __name__ == "__main__":
     app = Tela_Tabela_Raca()

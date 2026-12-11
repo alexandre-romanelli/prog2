@@ -58,3 +58,7 @@ class Pet(Entidade):
         hoje = date.today()
         data_nascimento = datetime.strptime(self.nascimento, "%Y-%m-%d").date()
         return hoje.year - data_nascimento.year - ((hoje.month, hoje.day) < (data_nascimento.month, data_nascimento.day))
+
+# if __name__ == "__main__":
+#     pet = Pet(id=1, responsavel=None, nome="Rex", genero="M", especie=None, raca=None, nascimento="04/12/2020")
+#     print(f"Nome: {pet.get_nome()}, Idade: {pet.get_idade()} anos")
